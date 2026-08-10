@@ -70,6 +70,11 @@ let typing=false;
 
 let typingBgm;
 
+typingBgm =
+    document.getElementById(
+        "typingBgm"
+    );
+
 let bgmStarted = false;
 
 function strongVibration(){
@@ -146,6 +151,28 @@ function showLine(text){
 
 typing=true;
 
+// =========================
+// 타이핑 BGM 시작
+// =========================
+
+if(typingBgm){
+
+    typingBgm.loop = true;
+
+    typingBgm.currentTime = 0;
+
+    typingBgm.play().catch(error => {
+
+        console.log(
+            "타이핑 BGM 재생 실패:",
+            error
+        );
+
+    });
+
+}
+
+
 story.innerHTML = "";
 
 const p=document.createElement("div");
@@ -218,6 +245,19 @@ function typeWriter(){
    if(i >= text.length){
 
     typing = false;
+
+      // =========================
+    // 타이핑 BGM 정지
+    // =========================
+
+    if(typingBgm){
+
+        typingBgm.pause();
+
+        typingBgm.currentTime = 0;
+
+    }
+
 
     if(index === scenes.length){
 
