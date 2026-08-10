@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>순라의 밤</title>
+
+    <link rel="stylesheet" href="css/index.css">
+
+</head>
+
+<body>
+
+    <!-- 검은 페이드 -->
+    <div id="fade"></div>
+
+    <!-- BGM -->
+    <audio
+    id="bgm"
+    src="assets/first_bgm.mp3"
+    loop>
+    </audio>
+
+    <!-- 메인 화면 -->
+    <main id="scene">
+
+        <!-- 개발용 뒤로가기 -->
+    <div id="backButton">
+
+        ← 이전
+
+    </div>
+        
+        <!-- 배경 -->
+        <div id="background"></div>
+
+        <!-- CRT Scanline -->
+        <div id="scanline"></div>
+
+        <!-- Noise -->
+        <div id="noise"></div>
+
+        <!-- Ghost -->
+        <img
+            id="ghost"
+            src="assets/ghost.png"
+            alt="ghost">
+
+        <!-- Child -->
+        <img
+            id="child"
+            src="assets/child.png"
+            alt="child">
+
+        <!-- 타이틀 -->
+        <img
+            id="title"
+            src="assets/typography.png"
+            alt="순라의 밤">
+
+        <!-- 안내문 -->
+        <div id="touchText">
+
+            ▼ 화면을 터치하여 계속
+
+        </div>
+
+        <!-- 시작 버튼 -->
+<div id="startButton">
+
+    ▶ 시작
+
+</div>
+
+    </main>
+<div id="pixelTransition"></div>
+    <script src="js/config.js"></script>
+<script src="js/dev.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+
+</html>

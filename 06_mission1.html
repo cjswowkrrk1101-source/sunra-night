@@ -1,0 +1,219 @@
+<meta charset="UTF-8">
+
+<meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>순라의 밤 - mission1</title>
+
+<link rel="stylesheet" href="css/mission1.css">
+<link rel="stylesheet" href="css/ruleBook.css">
+
+
+<!-- 검은 페이드 -->
+<div id="fade"></div>
+
+
+<main id="scene">
+
+    <!-- 개발용 뒤로가기 -->
+    <div id="backButton">
+        ← 이전
+    </div>
+
+
+    <!-- 규칙서 버튼 -->
+    <div id="ruleButton">
+        📜
+    </div>
+
+
+    <!-- 배경 -->
+    <div id="background"></div>
+
+
+    <!-- 손전등 -->
+    <img
+        id="flashlight"
+        src="assets/handlight.png"
+        alt="손전등">
+
+
+    <!-- 어둡게 만드는 오버레이 -->
+    <div id="overlay"></div>
+
+
+    <!-- CRT -->
+    <div id="scanline"></div>
+
+
+    <!-- Noise -->
+    <div id="noise"></div>
+
+
+    <!-- 미션 타이틀 -->
+    <div id="missionTitle">
+
+        두 번째 순라 장소인
+
+        <span id="missionPlace">
+        '대숲바람길 담벼락'
+        </span>
+
+        으로 가시오.
+
+    </div>
+
+
+    <!-- ==========================
+         미션 선택 버튼
+    =========================== -->
+
+    <div id="missionButtons">
+
+        <button
+            class="missionButton"
+            id="missionButton1">
+
+            ①
+
+        </button>
+
+
+        <button
+            class="missionButton"
+            id="missionButton2">
+
+            ②
+
+        </button>
+
+
+        <button
+            class="missionButton"
+            id="missionButton3">
+
+            ③
+
+        </button>
+
+    </div>
+
+
+    <!-- ==========================
+         문제 팝업
+    =========================== -->
+
+    <div id="cluePopup">
+
+        <div id="cluePopupBox">
+
+            <div id="clueContent">
+
+                <!--
+                나중에 이곳에
+                이모지 3개를 넣을 예정
+                -->
+
+            </div>
+
+
+            <button id="closeClue">
+
+                닫기
+
+            </button>
+
+        </div>
+
+    </div>
+
+<!-- ==========================
+     대사창
+=========================== -->
+
+<div id="dialogBox">
+
+    <div id="dialogText"></div>
+
+
+    <!-- 숫자 입력 -->
+
+    <div id="numberInputBox">
+
+        <input
+            id="numberInput"
+            type="text"
+            maxlength="3"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            autocomplete="off"
+            placeholder="_ _ _"
+        >
+
+        <button id="inputButton">
+            입력
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- 터치 안내 -->
+
+<div id="touchText">
+
+    ▼ 화면을 터치하여 계속
+
+</div>
+
+
+<!-- ==========================
+     규칙서 팝업
+=========================== -->
+
+    <!-- ==========================
+         규칙서 팝업
+    =========================== -->
+
+    <div id="rulePopup">
+
+        <div id="rulePopupBox">
+
+            <img
+                id="rulePage1"
+                src="assets/rulePaper1.png">
+
+
+            <img
+                id="rulePage2"
+                src="assets/rulePaper2.png">
+
+
+            <!-- 이전 -->
+            <button id="prevRule">
+                ◀
+            </button>
+
+
+            <!-- 다음 -->
+            <button id="nextRule">
+                ▶
+            </button>
+
+
+            <!-- 닫기 -->
+            <button id="closeRule">
+                닫기
+            </button>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<script src="js/config.js"></script>
+<script src="js/dev.js"></script>
+<script src="js/mission1.js"></script>

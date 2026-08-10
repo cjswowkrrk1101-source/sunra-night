@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
+
+    <title>순라의 밤 - Mission 2</title>
+
+    <link rel="stylesheet" href="css/mission2.css">
+    <link rel="stylesheet" href="css/ruleBook.css">
+
+</head>
+
+
+<body>
+
+<!-- 검은 페이드 -->
+<div id="fade"></div>
+
+
+<main id="scene">
+
+
+    <!-- ==========================
+         개발용 뒤로가기
+    =========================== -->
+
+    <div id="backButton">
+        ← 이전
+    </div>
+
+
+    <!-- ==========================
+         규칙서 버튼
+    =========================== -->
+
+    <div id="ruleButton">
+        📜
+    </div>
+
+
+    <!-- ==========================
+         배경
+    =========================== -->
+
+    <div id="background"></div>
+    <div id="background B"></div>
+
+
+    <!-- ==========================
+         손전등
+    =========================== -->
+
+    <img
+        id="flashlight"
+        src="assets/handlight.png"
+        alt="손전등"
+    >
+
+
+    <!-- ==========================
+         어둡게 만드는 오버레이
+    =========================== -->
+
+    <div id="overlay"></div>
+
+
+    <!-- CRT -->
+    <div id="scanline"></div>
+
+
+    <!-- Noise -->
+    <div id="noise"></div>
+
+    
+
+    <!-- ==========================
+         미션 타이틀
+    =========================== -->
+
+    <div id="missionTitle">
+
+        <span id="missionTitleText"></span>
+
+    </div>
+
+    
+
+    <!-- ==========================
+         미션 선택 버튼
+    =========================== -->
+
+    <div id="choiceButtons">
+
+        <button
+            id="choiceButton1"
+            class="choiceButton"
+        >
+            빠르게 도망친다
+        </button>
+
+
+        <button
+            id="choiceButton2"
+            class="choiceButton"
+        >
+            인형을 찾아준다
+        </button>
+
+    </div>
+
+
+    <!-- ==========================
+         눈 글리치
+    =========================== -->
+
+    <div id="eyeGlitch">
+
+        <img
+            src="assets/horroeye.png"
+            alt=""
+        >
+
+    </div>
+
+
+
+    <!-- ==========================
+         대사창
+    =========================== -->
+
+    <div id="dialogBox">
+
+        <div id="dialogText"></div>
+
+
+        <!-- 숫자 입력 -->
+
+        <div id="numberInputBox">
+
+            <input
+                id="numberInput"
+                type="text"
+                maxlength="4"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                autocomplete="off"
+                placeholder="_ _ _ _"
+            >
+
+
+            <button id="inputButton">
+                입력
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================
+         터치 안내
+    =========================== -->
+
+    <div id="touchText">
+
+        ▼ 화면을 터치하여 계속
+
+    </div>
+
+
+    <!-- ==========================
+         규칙서 팝업
+    =========================== -->
+
+    <div id="rulePopup">
+
+        <div id="rulePopupBox">
+
+            <img
+                id="rulePage1"
+                src="assets/rulePaper1.png"
+            >
+
+
+            <img
+                id="rulePage2"
+                src="assets/rulePaper2.png"
+            >
+
+
+            <button id="prevRule">
+                ◀
+            </button>
+
+
+            <button id="nextRule">
+                ▶
+            </button>
+
+
+            <button id="closeRule">
+                닫기
+            </button>
+
+        </div>
+
+    </div>
+
+
+</main>
+
+
+<script src="js/config.js"></script>
+<script src="js/dev.js"></script>
+<script src="js/mission2.js"></script>
+
+</body>
+
+</html>

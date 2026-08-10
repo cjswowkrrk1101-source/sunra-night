@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>순라의 밤 - Mission 5</title>
+
+<link rel="stylesheet" href="css/mission5.css">
+<link rel="stylesheet" href="css/ruleBook.css">
+
+</head>
+
+
+<body>
+
+<div id="fade"></div>
+
+
+<main id="scene">
+
+
+    <!-- ==========================
+         개발용 뒤로가기
+    =========================== -->
+
+    <div id="backButton">
+        ← 이전
+    </div>
+
+
+    <!-- ==========================
+         규칙서 버튼
+    =========================== -->
+
+    <div id="ruleButton">
+        📜
+    </div>
+
+
+    <!-- ==========================
+         배경
+    =========================== -->
+
+    <div id="background"></div>
+
+
+    <!-- ==========================
+         손전등
+    =========================== -->
+
+    <img
+        id="flashlight"
+        src="assets/handlight.png"
+        alt="손전등">
+
+
+    <!-- ==========================
+         어둡게 만드는 오버레이
+    =========================== -->
+
+    <div id="overlay"></div>
+
+
+    <!-- ==========================
+         CRT
+    =========================== -->
+
+    <div id="scanline"></div>
+
+
+    <!-- ==========================
+         Noise
+    =========================== -->
+
+    <div id="noise"></div>
+
+
+    <!-- ==========================
+         미션 타이틀
+    =========================== -->
+
+    <div id="missionTitle">
+
+        <span id="missionTitleText">
+            ■■■■이 잊히지 않도록
+            규칙서를 완성하세요.
+        </span>
+
+    </div>
+
+
+    <!-- ==========================
+         수식 영역
+    =========================== -->
+
+    <div id="formulaBox">
+
+        <div id="formula">
+
+            <input
+                class="formulaInput"
+                id="formula1"
+                type="text"
+                inputmode="numeric"
+                maxlength="2"
+                autocomplete="off">
+
+            <span>+</span>
+
+            <input
+                class="formulaInput"
+                id="formula2"
+                type="text"
+                inputmode="numeric"
+                maxlength="2"
+                autocomplete="off">
+
+            <span>×</span>
+
+            <input
+                class="formulaInput"
+                id="formula3"
+                type="text"
+                inputmode="numeric"
+                maxlength="2"
+                autocomplete="off">
+
+            <span>−</span>
+
+            <input
+                class="formulaInput"
+                id="formula4"
+                type="text"
+                inputmode="numeric"
+                maxlength="2"
+                autocomplete="off">
+
+            <span>÷</span>
+
+            <input
+                class="formulaInput"
+                id="formula5"
+                type="text"
+                inputmode="numeric"
+                maxlength="2"
+                autocomplete="off">
+
+            <span>=</span>
+
+            <div id="formulaResult">
+                ___
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================
+         대사창
+    =========================== -->
+
+    <div id="dialogBox">
+
+        <div id="dialogText"></div>
+
+
+        <!-- 숫자 입력 -->
+
+        <div id="numberInputBox">
+
+            <input
+                id="numberInput"
+                type="text"
+                maxlength="3"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                autocomplete="off"
+                placeholder="_ _ _">
+
+
+            <button id="inputButton">
+                입력
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================
+         터치 안내
+    =========================== -->
+
+    <div id="touchText">
+
+        ▼ 화면을 터치하여 계속
+
+    </div>
+
+
+    <!-- ==========================
+         점프 스케어
+    =========================== -->
+
+    <div id="jumpScare">
+
+        <img
+            id="jumpScareImage"
+            src=""
+            alt="">
+
+    </div>
+
+
+    <!-- ==========================
+         엔딩 선택지
+    =========================== -->
+
+    <div id="endingChoices">
+
+        <button
+            class="endingButton"
+            id="turnButton1">
+
+            뒤를 돌아본다.
+
+        </button>
+
+
+        <button
+            class="endingButton"
+            id="turnButton2">
+
+            뒤를 돌아본다.
+
+        </button>
+
+    </div>
+
+
+    <!-- ==========================
+         엔딩 화면 효과
+    =========================== -->
+
+    <div id="endingRed"></div>
+
+    <div id="endingWhite"></div>
+
+    <div id="endingNarration"></div>
+
+    <!-- ==========================
+         규칙서 팝업
+    =========================== -->
+
+    <div id="rulePopup">
+
+        <div id="rulePopupBox">
+
+            <img
+                id="rulePage1"
+                src="assets/rulePaper1.png">
+
+
+            <img
+                id="rulePage2"
+                src="assets/rulePaper2.png">
+
+
+            <button id="prevRule">
+                ◀
+            </button>
+
+
+            <button id="nextRule">
+                ▶
+            </button>
+
+
+            <button id="closeRule">
+                닫기
+            </button>
+
+        </div>
+
+    </div>
+
+
+</main>
+
+
+<!-- ==========================
+     BGM
+=========================== -->
+
+<audio
+    id="runningBgm"
+    src="assets/running_bgm3.mp3"
+    preload="auto">
+</audio>
+
+<audio
+    id="typingBgm"
+    src="assets/typing_bgm.mp3"
+    preload="auto">
+</audio>
+
+<audio
+    id="screamBgm"
+    src="assets/scream_bgm.mp3"
+    preload="none">
+</audio>
+
+
+<audio
+    id="happyBgm"
+    src="assets/happy_bgm.mp3"
+    preload="none">
+</audio>
+
+
+<script src="js/config.js"></script>
+<script src="js/dev.js"></script>
+<script src="js/mission5.js"></script>
+
+</body>
+
+</html>

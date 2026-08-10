@@ -1,0 +1,183 @@
+/* ======================================
+   RULE BOOK
+====================================== */
+
+/* ===========================
+   우측 상단 버튼
+=========================== */
+
+#ruleButton{
+
+    position:absolute;
+
+    top:20px;
+
+    right:20px;
+
+    padding:8px 14px;
+
+    background:rgba(0,0,0,.72);
+
+    border:1px solid rgba(255,255,255,.45);
+
+    color:#fff;
+
+    font-size:14px;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+    display:none;
+
+    z-index:200;
+
+    transition:.2s;
+
+}
+
+#ruleButton.show{
+
+    display:block;
+
+}
+
+
+/* ===========================
+   팝업
+=========================== */
+
+#rulePopup{
+
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.82);
+
+    z-index:999;
+
+}
+
+#rulePopup.show{
+
+    display:flex;
+
+}
+
+
+/* ===========================
+   종이
+=========================== */
+
+#rulePopupBox{
+
+    position:relative;
+
+    width:min(92vw,430px);
+
+}
+
+#rulePage1,
+#rulePage2{
+
+    width:100%;
+
+    display:block;
+
+}
+
+#rulePage2{
+
+    display:none;
+
+}
+
+/* ===========================
+   닫기
+=========================== */
+
+#closeRule{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:20px;
+
+    transform:translateX(-50%);
+
+    width:70px;
+
+    height:28px;
+
+    font-size:13px;
+
+    border-radius:6px;
+
+    display:none;
+
+}
+
+#nextRule{
+
+    position:absolute;
+
+    top:50%;
+    right:-18px;
+
+    transform:translateY(-50%);
+
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+
+}
+
+#prevRule{
+
+    position:absolute;
+
+    top:50%;
+    left:-18px;
+
+    transform:translateY(-50%);
+
+    width:42px;
+    height:42px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:rgba(0,0,0,.75);
+
+    color:white;
+
+    cursor:pointer;
+
+    display:none;
+
+}
+
+
+/* ===========================
+   모바일
+=========================== */
+
+@media (max-width:768px){
+
+    #rulePopupBox{
+
+        width:94vw;
+
+    }
+
+}

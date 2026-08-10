@@ -1,0 +1,956 @@
+/* ===============================
+   Mission 2
+================================ */
+
+
+/* ===============================
+   기본
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+
+    margin: 0;
+    padding: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background: #000;
+
+    font-family:
+        "Noto Sans KR",
+        sans-serif;
+
+    color: #eee;
+
+    touch-action: manipulation;
+}
+
+
+#scene {
+
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+
+    max-width: 100vw;
+
+    overflow: hidden;
+
+    background: #000;
+
+}
+
+/* ================================
+   배경
+================================ */
+
+#background {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-image:
+        url("../assets/background_mission2.png");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    z-index: 0;
+
+}
+
+/* ===================================
+   검은 페이드
+=================================== */
+
+#fade{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#000;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    z-index:9999;
+
+    transition:opacity 1.8s ease;
+
+}
+
+/* ===============================
+   어두운 오버레이
+================================ */
+
+#overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        radial-gradient(
+            ellipse at center,
+            rgba(0,0,0,0.05) 0%,
+            rgba(0,0,0,0.25) 55%,
+            rgba(0,0,0,0.55) 100%
+        );
+
+    pointer-events: none;
+
+    z-index: 5;
+
+}
+
+
+/* ===============================
+   손전등
+================================ */
+
+#flashlight{
+
+    position:absolute;
+
+    right:-6%;
+
+    bottom:-3%;
+
+    width:65vw;
+
+    max-width:520px;
+
+    z-index:15;
+
+    pointer-events:none;
+
+    animation:
+        handMove 2.8s ease-in-out infinite;
+
+}
+
+
+@keyframes backgroundMove {
+
+    0% {
+
+        transform:
+            scale(1.02)
+            translate(0, 0);
+
+    }
+
+    25% {
+
+        transform:
+            scale(1.035)
+            translate(-4px, -2px);
+
+    }
+
+    50% {
+
+        transform:
+            scale(1.05)
+            translate(4px, -5px);
+
+    }
+
+    75% {
+
+        transform:
+            scale(1.035)
+            translate(-2px, -3px);
+
+    }
+
+    100% {
+
+        transform:
+            scale(1.02)
+            translate(0, 0);
+
+    }
+
+}
+
+
+@keyframes handMove{
+
+    0%{
+
+        transform:
+            translateY(0px)
+            rotate(0deg);
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-8px)
+            rotate(-1deg);
+
+    }
+
+    100%{
+
+        transform:
+            translateY(0px)
+            rotate(0deg);
+
+    }
+
+}
+
+
+/* ================================
+   CRT Scanline
+================================ */
+
+#scanline {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 20;
+
+    background:
+
+        repeating-linear-gradient(
+            to bottom,
+            rgba(255,255,255,0.025) 0px,
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px,
+            transparent 4px
+        );
+
+    opacity: 0.45;
+
+}
+
+/* ===============================
+   상단 버튼
+================================ */
+
+#backButton {
+
+    position: absolute;
+
+    top: 18px;
+    left: 16px;
+
+    z-index: 100;
+
+    padding: 8px 13px;
+
+    border: 1px solid rgba(255,255,255,0.65);
+
+    background: rgba(0,0,0,0.55);
+
+    color: #eee;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+}
+
+/* ================================
+   규칙서 버튼
+================================ */
+
+#ruleButton {
+
+    position: absolute;
+
+    top: 18px;
+    right: 16px;
+
+    z-index: 100;
+
+    width: 44px;
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,0.65);
+
+    background: rgba(0,0,0,0.55);
+
+    color: #eee;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+}
+
+/* ===============================
+   미션 타이틀
+================================ */
+
+#missionTitle {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 105px;
+
+    transform:
+        translateX(-50%);
+
+    width: 90%;
+
+    text-align: center;
+
+    color:
+        rgba(190,150,95,.9);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    letter-spacing: 0.5px;
+
+    opacity: 0;
+
+    z-index: 50;
+
+    pointer-events: none;
+
+}
+
+/* 장소명 */
+
+#missionPlace {
+
+    color: rgba(210,180,120,.9);
+
+}
+
+
+#ruleButton.show {
+
+    opacity: 1;
+
+}
+
+/* ===============================
+   선택지 버튼
+================================ */
+
+#choiceButtons {
+
+    position: absolute;
+
+    left: 50%;
+    top:42%;
+
+    transform:
+        translateX(-50%);
+
+    width: 86%;
+
+    display: none;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    z-index: 80;
+
+}
+
+
+#choiceButtons.show {
+
+    display: flex;
+
+}
+
+
+.choiceButton {
+
+    width: 100%;
+
+    height: 42px;
+
+    background:rgba(0,0,0,.68);
+
+    border:1px solid rgba(255,255,255,.85);
+
+    color:white;
+
+    font-size: 13px;
+
+    letter-spacing: 1px;
+
+}
+
+
+.choiceButton:active {
+
+    background:
+        rgba(255,255,255,.12);
+
+}
+
+/* ===============================
+   대사창
+================================ */
+
+#dialogBox{
+
+    position:absolute;
+
+    left:50%;
+
+    top:0;
+
+    transform:translateX(-50%);
+
+    width:min(84%,480px);
+
+    height:110px;
+
+    padding:18px 20px;
+
+    overflow: hidden;
+
+    background:rgba(0,0,0,.85);
+
+    border:1px solid rgba(255,255,255,.85);
+
+    backdrop-filter:blur(6px);
+
+    box-shadow:0 0 12px rgba(0,0,0,.45);
+
+    box-sizing:border-box;
+
+    z-index:30;
+
+    opacity:0;
+
+    transition:.35s ease;
+
+}
+
+
+#dialogBox.show {
+
+    opacity: 1;
+
+}
+
+/* 대사 */
+
+#dialogText {
+
+    min-height: 42px;
+
+    color: #eee;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    letter-spacing: 0.08em;
+
+}
+
+
+#missionTitle.show {
+
+    animation:
+
+        missionTitleAppear
+        1.8s
+        ease
+        forwards,
+
+        missionTitleBlink
+        2.8s
+        1.8s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes missionTitleAppear {
+
+    from {
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        opacity: .9;
+
+    }
+
+}
+
+
+@keyframes missionTitleBlink {
+
+    0%,
+    100% {
+
+        opacity: .9;
+
+    }
+
+    50% {
+
+        opacity: .45;
+
+    }
+
+}
+
+/* ===============================
+   숫자 입력 영역
+================================ */
+
+#numberInputBox {
+
+    display: none;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 10px;
+
+}
+
+/* 입력창 등장 */
+
+#numberInputBox.show {
+
+    display: flex;
+
+}
+
+/* 숫자 입력 */
+
+#numberInput {
+
+    width: 62px;
+
+    height: 32px;
+
+    padding: 4px 7px;
+
+    border:
+        1px solid
+        rgba(220,220,220,0.75);
+
+    outline: none;
+
+    background:
+        rgba(0,0,0,0.75);
+
+    color: #eee;
+
+    font-size: 15px;
+
+    text-align: center;
+
+}
+
+#numberInput::placeholder {
+
+    color:
+        rgba(255,255,255,.55);
+
+}
+
+/* 입력 버튼 */
+
+#inputButton {
+
+    height: 32px;
+
+    padding: 0 12px;
+
+    border:
+        1px solid
+        rgba(220,220,220,0.75);
+
+    background:
+        rgba(0,0,0,0.75);
+
+    color: #eee;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+}
+
+#inputButton:active {
+
+    transform: scale(0.95);
+
+}
+
+
+/* ===============================
+   터치 안내
+================================ */
+
+#touchText{
+
+    position:absolute;
+
+    left:50%;
+
+    top:84%;
+
+    transform:translate(-50%,-50%);
+
+    width:100%;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:15px;
+
+    line-height:1.8;
+
+    letter-spacing:2px;
+
+    opacity:0;
+
+    z-index:30;
+
+    animation:
+        guideAppear 1s 1.5s forwards,
+        guideBlink 2.5s ease infinite;
+
+}
+
+
+/* 등장 */
+
+@keyframes guideAppear{
+
+    to{
+
+        opacity:.85;
+
+    }
+
+}
+
+
+/* 기존 게임의 깜빡임 */
+
+@keyframes guideBlink{
+
+    0%,100%{
+
+        opacity:.85;
+
+    }
+
+    50%{
+
+        opacity:.35;
+
+    }
+
+}
+
+
+
+/* ===============================
+   눈 글리치
+================================ */
+
+#eyeGlitch {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 90;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+
+}
+
+
+#eyeGlitch.show {
+
+    display: flex;
+
+    animation:
+        eyeGlitch
+        .8s
+        steps(2);
+
+}
+
+
+#eyeGlitch img {
+
+    width: 75%;
+
+    max-height: 65%;
+
+    object-fit: contain;
+
+}
+
+
+@keyframes eyeGlitch {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translateX(0)
+            scale(1);
+
+    }
+
+    15% {
+
+        opacity: 1;
+
+        transform:
+            translateX(-4px)
+            scale(1.02);
+
+    }
+
+    30% {
+
+        opacity: .7;
+
+        transform:
+            translateX(5px)
+            scale(1);
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+        transform:
+            translateX(-3px)
+            scale(1.03);
+
+    }
+
+    70% {
+
+        opacity: .5;
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translateX(0)
+            scale(1);
+
+    }
+
+}
+
+
+/* ===============================
+   오답 글리치
+================================ */
+
+#scene.glitch{
+
+    animation: glitchShake 0.18s steps(2, end) 2;
+
+}
+
+
+#scene.glitch #noise{
+
+    opacity: .75;
+
+    animation:
+        glitchNoise .18s steps(3, end) 3;
+
+}
+
+
+#scene.glitch #background{
+
+    filter:
+        contrast(1.35)
+        brightness(1.15);
+
+}
+
+
+@keyframes glitchShake{
+
+    0%{
+
+        transform:translate(0,0);
+
+    }
+
+    20%{
+
+        transform:translate(-3px,1px);
+
+    }
+
+    40%{
+
+        transform:translate(3px,-1px);
+
+    }
+
+    60%{
+
+        transform:translate(-2px,-2px);
+
+    }
+
+    80%{
+
+        transform:translate(2px,2px);
+
+    }
+
+    100%{
+
+        transform:translate(0,0);
+
+    }
+
+}
+
+
+@keyframes glitchNoise{
+
+    0%{
+
+        opacity:.2;
+
+        transform:translate(0,0);
+
+    }
+
+    25%{
+
+        opacity:.8;
+
+        transform:translate(-4px,2px);
+
+    }
+
+    50%{
+
+        opacity:.45;
+
+        transform:translate(3px,-2px);
+
+    }
+
+    75%{
+
+        opacity:.9;
+
+        transform:translate(-2px,1px);
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:translate(0,0);
+
+    }
+
+}
+
+
+/* ===============================
+   반응형
+================================ */
+
+@media (max-width: 480px) {
+
+    #dialogBox {
+
+        width: 88%;
+
+        font-size: 13px;
+
+    }
+
+
+    #missionTitle {
+
+        top: 105px;
+
+        width: 90%;
+
+    }
+
+
+    #choiceButtons {
+
+        width: 86%;
+
+        bottom: 120px;
+
+    }
+
+}

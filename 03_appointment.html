@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>순라의 밤</title>
+
+    <link rel="stylesheet" href="css/appointment.css">
+    <link rel="stylesheet" href="css/ruleBook.css">
+
+</head>
+
+<body>
+
+    <!-- 검은 페이드 -->
+    <div id="fade"></div>
+
+    <audio
+    id="bgm"
+    src="assets/first_bgm.mp3"
+    loop>
+</audio>
+
+    <main id="scene">
+
+        <!-- 개발용 뒤로가기 -->
+    <div id="backButton">
+
+        ← 이전
+
+    </div>
+
+    <div id="ruleButton">
+
+📜
+
+</div>
+
+        <!-- 배경 -->
+        <div id="background"></div>
+
+        <!-- 어둡게 만드는 오버레이 -->
+        <div id="overlay"></div>
+
+        <!-- CRT -->
+        <div id="scanline"></div>
+
+        <!-- Noise -->
+        <div id="noise"></div>
+
+        <div id="dialogBox">
+
+    <div id="dialogText"></div>
+
+</div>
+
+<div id="ruleBook">
+
+    <img src="assets/ruleBook.png" alt="규칙서">
+
+</div>
+
+<div id="choiceBox">
+
+    <button id="yesBtn">예</button>
+
+    <button id="noBtn">아니오</button>
+
+</div>
+
+<div id="touchText">
+
+    ▼ 화면을 터치하여 계속
+
+</div>
+
+<!-- ==========================
+     규칙서 팝업
+========================== -->
+
+<div id="rulePopup">
+
+    <div id="rulePopupBox">
+
+        <img id="rulePage1" src="assets/rulePaper1.png">
+
+        <img id="rulePage2" src="assets/rulePaper2.png">
+
+        <!-- 이전 -->
+        <button id="prevRule">
+
+        ◀
+
+        </button>
+
+        <!-- 다음 -->
+        <button id="nextRule">
+
+        ▶
+
+        </button>
+
+<!-- 닫기 -->
+<button id="closeRule">
+
+    닫기
+
+</button>
+
+    </div>
+
+</div>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/dev.js"></script>
+    <script src="js/appointment.js"></script>
+
+</body>
+
+</html>

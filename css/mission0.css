@@ -1,0 +1,1224 @@
+/* ===================================
+   RESET
+=================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    background:#000;
+
+    font-family:
+    Pretendard,
+    "Noto Sans KR",
+    sans-serif;
+
+}
+
+
+
+/* ===================================
+   메인
+=================================== */
+
+#scene{
+
+    position:relative;
+
+    width:100vw;
+    height:100vh;
+
+    overflow:hidden;
+
+    background:#000;
+
+}
+
+
+/* ===================================
+   배경
+=================================== */
+
+#background{
+
+    position:absolute;
+
+    inset:0;
+
+    background:url("../assets/background_waiting.png") center center / cover no-repeat;
+
+    filter:
+        brightness(.55)
+        contrast(1.15)
+        saturate(.85)
+        sepia(.08)
+        hue-rotate(-5deg);
+
+    z-index:1;
+
+    animation:missionBackgroundMove 11s ease-in-out infinite;
+
+}
+
+#overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(0,0,0,0) 35%,
+            rgba(20,0,0,.12) 65%,
+            rgba(0,0,0,.42) 100%
+        );
+
+    z-index:2;
+
+    pointer-events:none;
+
+}
+
+/* ===================================
+   검은 페이드
+=================================== */
+
+#fade{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#000;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    z-index:9999;
+
+    transition:opacity 1.8s ease;
+
+}
+
+
+/* ===================================
+   안내문
+=================================== */
+
+#touchText{
+
+    position:absolute;
+
+    left:50%;
+    top:84%;
+
+    transform:translate(-50%,-50%);
+
+    width:100%;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:15px;
+
+    line-height:1.8;
+
+    letter-spacing:2px;
+
+    opacity:0;
+
+    z-index:30;
+
+    animation:
+        guideAppear 1s 1.5s forwards,
+        guideBlink 2.5s ease infinite;
+
+}
+
+/* ===================================
+   CRT Scanline
+=================================== */
+
+#scanline{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:40;
+
+    opacity:.12;
+
+    background:
+
+    repeating-linear-gradient(
+
+        to bottom,
+
+        transparent 0px,
+
+        transparent 2px,
+
+        rgba(255,255,255,.08) 3px,
+
+        transparent 4px
+
+    );
+
+}
+
+@keyframes crtBlink{
+
+    0%,100%{
+
+        opacity:.08;
+
+    }
+
+    50%{
+
+        opacity:.14;
+
+    }
+
+}
+
+
+/* ===================================
+   Noise
+=================================== */
+
+#noise{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:45;
+
+    opacity:.08;
+
+    background-image:
+
+    radial-gradient(circle,#fff 1px,transparent 1px);
+
+    background-size:4px 4px;
+
+    mix-blend-mode:overlay;
+
+    animation:noiseMove .25s infinite;
+
+}
+
+
+/* ===================================
+   애니메이션
+=================================== */
+
+@keyframes fadeOut{
+
+    to{
+
+        opacity:0;
+
+        visibility:hidden;
+
+    }
+
+}
+
+@keyframes backgroundFade{
+
+    from{
+
+        opacity:0;
+        transform:scale(1.08);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:scale(1.03);
+
+    }
+
+}
+
+
+@keyframes guideAppear{
+
+    to{
+
+        opacity:.85;
+
+    }
+
+}
+
+@keyframes guideBlink{
+
+    0%,100%{
+
+        opacity:.85;
+
+    }
+
+    50%{
+
+        opacity:.35;
+
+    }
+
+}
+
+@keyframes noiseMove{
+
+    from{
+
+        transform:translate(0,0);
+
+    }
+
+    to{
+
+        transform:translate(-2px,-3px);
+
+    }
+
+}
+
+
+/* ===================================
+   모바일
+=================================== */
+
+@media (max-width:480px){
+
+    #waitingTitle{
+
+    width:88vw;
+
+    }
+
+    #touchText{
+
+        font-size:14px;
+
+        bottom:7%;
+
+    }
+
+}
+/* ========================= */
+/* JS EFFECT */
+/* ========================= */
+
+.glitch{
+
+    filter:
+        brightness(1.2)
+        contrast(1.3)
+        saturate(1.2);
+
+}
+
+.titleGlitch{
+
+    filter:
+        hue-rotate(18deg)
+        brightness(1.25);
+
+}
+
+/* ===========================
+   Pixel Transition
+=========================== */
+
+#pixelTransition{
+
+    position:fixed;
+    inset:0;
+
+    display:grid;
+
+    grid-template-columns:repeat(20,1fr);
+    grid-template-rows:repeat(35,1fr);
+
+    z-index:99999;
+
+    pointer-events:none;
+
+    visibility:hidden;
+
+}
+
+.pixel{
+
+    background:#000;
+
+    border-radius:1px;
+
+    transform:scale(.92);
+
+    transition:
+        opacity .08s,
+        transform .12s;
+
+}
+
+.line{
+    opacity:0;
+    animation:fade .3s forwards;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes blink{
+
+50%{
+
+opacity:.2;
+
+}
+
+}
+
+
+/* ===========================
+   시작 버튼
+=========================== */
+
+#startButton{
+
+    position:absolute;
+
+    left:50%;
+    top:56%;
+
+    transform:translate(-50%,-50%);
+
+    padding:10px 20px;
+
+    border:1px solid rgba(255,255,255,.7);
+
+    color:white;
+
+    background:rgba(0,0,0,.45);
+
+    backdrop-filter:blur(4px);
+
+    font-size:15px;
+
+    letter-spacing:2px;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.4s;
+
+    z-index:50;
+
+}
+
+#startButton.show{
+
+    opacity:1;
+
+    pointer-events:auto;
+
+}
+
+@keyframes textBlink{
+
+    0%{
+
+        color:rgba(255,255,255,.35);
+
+    }
+
+    50%{
+
+        color:rgba(255,255,255,1);
+
+    }
+
+    100%{
+
+        color:rgba(255,255,255,.35);
+
+    }
+
+}
+
+#startNotice{
+
+    position:absolute;
+
+    left:50%;
+    top:64%;
+
+    transform:translateX(-50%);
+
+    width:90%;
+
+    text-align:center;
+
+    color:rgba(210,180,120,.8);
+
+    font-size:13px;
+
+    letter-spacing:2px;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.4s;
+
+    z-index:50;
+
+}
+
+#startNotice.show{
+
+    opacity:1;
+
+    animation:noticeBlink 1.8s infinite;
+
+}
+
+@keyframes noticeBlink{
+
+    0%,100%{
+
+        opacity:.15;
+
+    }
+
+    50%{
+
+        opacity:.75;
+
+    }
+
+}
+
+/* ===========================
+   DEV 뒤로가기 버튼
+=========================== */
+
+#backButton{
+
+    display:none;
+
+    position:absolute;
+
+    left:20px;
+
+    top:20px;
+
+    padding:8px 16px;
+
+    border:1px solid rgba(255,255,255,.7);
+
+    background:rgba(0,0,0,.4);
+
+    color:white;
+
+    font-size:14px;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+    z-index:999;
+
+    user-select:none;
+
+    transition:.25s;
+
+}
+
+#backButton:hover{
+
+    background:rgba(255,255,255,.12);
+
+}
+
+/* ===========================
+   대사창
+=========================== */
+
+#dialogBox{
+
+    position:absolute;
+
+    left:50%;
+
+    top:0;
+
+    transform:translateX(-50%);
+
+    width:min(84%,480px);
+
+    height:110px;
+
+    padding:18px 20px;
+
+        overflow: hidden;
+
+    background:rgba(0,0,0,.85);
+
+    border:1px solid rgba(255,255,255,.85);
+
+    backdrop-filter:blur(6px);
+
+    box-shadow:0 0 12px rgba(0,0,0,.45);
+
+    box-sizing:border-box;
+
+    z-index:30;
+
+    opacity:0;
+
+    transition:.35s ease;
+
+}
+
+#dialogBox.show{
+
+    opacity:1;
+
+}
+
+/* ===========================
+   대사
+=========================== */
+
+#dialogText{
+
+    color:white;
+
+    font-size:14px;
+
+    line-height:1.8;
+
+    letter-spacing:.08em;
+
+    word-break:keep-all;
+
+}
+
+/* 우측 상단 규칙서 버튼 */
+
+#ruleButton{
+
+    position:absolute;
+
+    top:20px;
+    right:20px;
+
+    padding:8px 14px;
+
+    border:1px solid rgba(255,255,255,.5);
+
+    background:rgba(0,0,0,.65);
+
+    color:#fff;
+
+    font-size:14px;
+
+    letter-spacing:1px;
+
+    display:none;
+
+    z-index:100;
+
+    cursor:pointer;
+
+}
+
+#ruleButton.show{
+
+    display:block;
+
+}
+
+/* ===========================
+   야간 순라첩
+=========================== */
+
+#waitingTitle{
+
+    position:absolute;
+
+    top:70px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    z-index:30;
+
+    animation:
+
+        titleGlitch 7s infinite;
+
+}
+
+@keyframes titleGlitch{
+
+    0%,88%,100%{
+
+        transform:translateX(-50%);
+        filter:none;
+
+    }
+
+    89%{
+
+        transform:
+            translateX(calc(-50% - 2px));
+
+        filter:hue-rotate(-8deg);
+
+    }
+
+    90%{
+
+        transform:
+            translateX(calc(-50% + 2px));
+
+    }
+
+    91%{
+
+        transform:
+            translateX(calc(-50% - 1px));
+
+    }
+
+    92%{
+
+        transform:translateX(-50%);
+
+    }
+
+}
+
+
+#waitingTitle img{
+
+    width:100%;
+    display:block;
+
+    filter:
+        brightness(.48)
+        contrast(1.35)
+        saturate(.55)
+        sepia(.25)
+        hue-rotate(-10deg)
+        drop-shadow(0 0 4px rgba(110,10,10,.55))
+        drop-shadow(0 0 16px rgba(45,0,0,.45));
+
+}
+
+/* ===========================
+   화면 Flash
+=========================== */
+
+body.flash{
+
+    filter:
+
+        brightness(1.15)
+
+        contrast(1.3);
+
+}
+
+@keyframes backgroundMove{
+
+    0%{
+
+        transform:
+            scale(1.06)
+            translate(0,0);
+
+    }
+
+    25%{
+
+        transform:
+            scale(1.10)
+            translate(-5px,-4px);
+
+    }
+
+    50%{
+
+        transform:
+            scale(1.14)
+            translate(4px,-10px);
+
+    }
+
+    75%{
+
+        transform:
+            scale(1.11)
+            translate(-3px,-6px);
+
+    }
+
+    100%{
+
+        transform:
+            scale(1.06)
+            translate(0,0);
+
+    }
+
+}
+
+/* ===========================
+   Flashlight
+=========================== */
+
+#flashlight{
+
+    position:absolute;
+
+    right:-6%;
+
+    bottom:-3%;
+
+    width:65vw;
+
+    max-width:520px;
+
+    z-index:15;
+
+    pointer-events:none;
+
+    animation:
+    handMove 2.8s ease-in-out infinite;
+
+}
+
+@keyframes handMove{
+
+    0%{
+
+        transform:
+            translateY(0px)
+            rotate(0deg);
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-8px)
+            rotate(-1deg);
+
+    }
+
+    100%{
+
+        transform:
+            translateY(0px)
+            rotate(0deg);
+
+    }
+
+}
+
+/* ===========================
+   Mission Title
+=========================== */
+
+#missionTitle{
+
+    position:absolute;
+
+    left:50%;
+    top:105px;
+
+    transform:translateX(-50%);
+
+    width:90%;
+
+    text-align:center;
+
+    color:rgba(190,150,95,.9);
+
+    font-size:13px;
+
+    line-height:1.8;
+
+    letter-spacing:2px;
+
+    opacity:0;
+
+    z-index:50;
+
+    pointer-events:none;
+
+}
+
+/* 목표 등장 */
+
+#missionTitle.show{
+
+    animation:
+        missionTitleAppear 1.8s ease forwards,
+        missionTitleBlink 2.8s 1.8s ease-in-out infinite;
+
+}
+
+@keyframes missionTitleAppear{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:.9;
+    }
+
+}
+
+@keyframes missionTitleBlink{
+
+    0%,100%{
+        opacity:.9;
+    }
+
+    50%{
+        opacity:.45;
+    }
+
+}
+
+#missionPlace{
+
+    color:rgba(210,180,120,.9);
+
+}
+
+/* ===========================
+   숫자 입력
+=========================== */
+
+#numberInputBox {
+
+    display: none;
+
+    width: 100%;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 10px;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+#numberInputBox.show{
+
+    display:flex;
+
+}
+
+#numberInput {
+
+    width: 62px;
+
+    height: 32px;
+
+    padding: 4px 7px;
+
+    border:
+        1px solid
+        rgba(220,220,220,0.75);
+
+    outline: none;
+
+    background:
+        rgba(0,0,0,0.75);
+
+    color: #eee;
+
+    font-size: 15px;
+
+    text-align: center;
+
+    box-sizing: border-box;
+
+    flex-shrink: 0;
+
+}
+
+#numberInput:focus{
+
+    border-color:rgba(255,255,255,.95);
+
+}
+
+#inputButton {
+
+    height: 32px;
+
+    padding: 0 12px;
+
+    border:
+        1px solid
+        rgba(220,220,220,0.75);
+
+    background:
+        rgba(0,0,0,0.75);
+
+    color: #eee;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    flex-shrink: 0;
+
+}
+
+#inputButton:active{
+
+    background:rgba(255,255,255,.15);
+
+}
+
+#introBlack{
+
+    position:absolute;
+
+    inset:0;
+
+    background:#000;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:999;
+
+    transition:opacity 1.5s ease;
+
+}
+
+#introText{
+
+    width:80vw;
+    max-width:320px;
+
+    text-align:center;
+
+    color:#8d7b78;
+
+    font-size:18px;
+
+    font-weight:500;
+
+    line-height:1.8;
+
+    letter-spacing:2px;
+
+    text-shadow:
+        0 0 4px rgba(70,15,15,.25);
+
+    opacity:0;
+
+    transition:opacity .8s;
+
+}
+
+@keyframes missionBackgroundFlicker{
+
+    0%,100%{
+        opacity:1;
+    }
+
+    47%{
+        opacity:1;
+    }
+
+    48%{
+        opacity:.92;
+    }
+
+    49%{
+        opacity:1;
+    }
+
+    82%{
+        opacity:1;
+    }
+
+    83%{
+        opacity:.95;
+    }
+
+    84%{
+        opacity:1;
+    }
+
+}
+
+/* ===========================
+   오답 글리치 효과
+=========================== */
+
+#scene.glitch{
+
+    animation: glitchShake 0.18s steps(2, end) 2;
+
+}
+
+
+#scene.glitch #noise{
+
+    opacity: .75;
+
+    animation:
+        glitchNoise .18s steps(3, end) 3;
+
+}
+
+
+#scene.glitch #background{
+
+    filter:
+        contrast(1.35)
+        brightness(1.15);
+
+}
+
+
+@keyframes glitchShake{
+
+    0%{
+
+        transform:translate(0,0);
+
+    }
+
+    20%{
+
+        transform:translate(-3px,1px);
+
+    }
+
+    40%{
+
+        transform:translate(3px,-1px);
+
+    }
+
+    60%{
+
+        transform:translate(-2px,-2px);
+
+    }
+
+    80%{
+
+        transform:translate(2px,2px);
+
+    }
+
+    100%{
+
+        transform:translate(0,0);
+
+    }
+
+}
+
+
+@keyframes glitchNoise{
+
+    0%{
+
+        opacity:.2;
+
+        transform:translate(0,0);
+
+    }
+
+    25%{
+
+        opacity:.8;
+
+        transform:translate(-4px,2px);
+
+    }
+
+    50%{
+
+        opacity:.45;
+
+        transform:translate(3px,-2px);
+
+    }
+
+    75%{
+
+        opacity:.9;
+
+        transform:translate(-2px,1px);
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:translate(0,0);
+
+    }
+
+}
