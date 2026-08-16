@@ -33,6 +33,8 @@ let scene;
 let fade;
 let bellScare;
 
+let bellBgm;
+
 
 // ===============================
 // 상태
@@ -219,6 +221,25 @@ function type(){
     ){
 
         showBellScare();
+            // Bell 효과음
+
+    if(bellBgm){
+
+        bellBgm.currentTime = 0;
+
+        bellBgm.play().catch(
+            error => {
+
+                console.log(
+                    "Bell BGM 재생 실패:",
+                    error
+                );
+
+            }
+        );
+
+    }
+
 
     }
 
@@ -1403,6 +1424,11 @@ window.addEventListener(
         bellScare =
         document.getElementById(
         "bellScare"
+            );
+
+            bellBgm =
+    document.getElementById(
+        "bellBgm"
     );
 
 

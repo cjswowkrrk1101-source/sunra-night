@@ -84,45 +84,27 @@ body {
 }
 
 
-@keyframes backgroundMove {
+@keyframes backgroundMove{
 
-    0% {
+    0%{
 
-        transform:
-            scale(1.02)
-            translate(0,0);
+        transform:scale(1.05);
 
     }
 
-    25% {
+    50%{
 
         transform:
-            scale(1.035)
-            translate(-4px,-2px);
+
+            scale(1.12)
+
+            translateY(-18px);
 
     }
 
-    50% {
+    100%{
 
-        transform:
-            scale(1.05)
-            translate(4px,-5px);
-
-    }
-
-    75% {
-
-        transform:
-            scale(1.035)
-            translate(-2px,-3px);
-
-    }
-
-    100% {
-
-        transform:
-            scale(1.02)
-            translate(0,0);
+        transform:scale(1.05);
 
     }
 

@@ -1130,7 +1130,8 @@ function showDeathEnding(){
 
         showEndingNarration(
 
-            `죄송합니다.
+            `이런, 규칙을 어기셨군요.
+죄송합니다.
 당신은 순라에서
 사망하였습니다.`,
 
@@ -1227,8 +1228,9 @@ function showSurvivalEnding(){
 
         showEndingNarration(
 
-            `축하합니다,
-당신은 순라에서
+`           끝까지 규칙을 지키셨군요.
+축하합니다,
+ 당신은 순라에서
 살아남았습니다.`,
 
             "survival"
