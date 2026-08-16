@@ -24,7 +24,7 @@ const scenes=[
 
 ……`,
 
-`활짝 열린 성문으로,
+`활짝 열린 성문으로...
 
 그것들이 들어왔다. `,
 
@@ -95,52 +95,40 @@ function strongVibration(){
 
 document.addEventListener("click",()=>{
 
-    if(typing) return;
-
+    // 이미 프롤로그가 시작된 뒤에는 터치 무시
+    if(index > 0 || typing) return;
 
     // =========================
-    // 첫 터치에서 BGM 이어서 재생
+    // 첫 터치에서 BGM 시작
     // =========================
 
-if(!bgmStarted){
+    if(!bgmStarted){
 
-    bgmStarted = true;
+        bgmStarted = true;
 
-    if(bgm){
+        if(bgm){
 
-        if(savedTime !== null){
+            if(savedTime !== null){
 
-            bgm.currentTime =
-                parseFloat(savedTime);
+                bgm.currentTime =
+                    parseFloat(savedTime);
+
+            }
+
+            bgm.play().catch(error => {
+
+                console.log(
+                    "프롤로그 BGM 재생 실패:",
+                    error
+                );
+
+            });
 
         }
 
-        bgm.play().catch(error => {
-
-            console.log(
-                "프롤로그 BGM 재생 실패:",
-                error
-            );
-
-        });
-
     }
 
-}
-
-    // =========================
-    // 기존 프롤로그 터치 진행
-    // =========================
-
-    if(index>=scenes.length){
-
-        fadeOut("03_appointment.html");
-
-        return;
-
-    }
-
-
+    // 첫 장면 시작
     showLine(scenes[index]);
 
     index++;
@@ -242,14 +230,11 @@ function typeWriter(){
 
     i++;
 
-   if(i >= text.length){
+if(i >= text.length){
 
     typing = false;
 
-      // =========================
     // 타이핑 BGM 정지
-    // =========================
-
     if(typingBgm){
 
         typingBgm.pause();
@@ -258,12 +243,27 @@ function typeWriter(){
 
     }
 
+    // =========================
+    // 자동 다음 장면
+    // =========================
 
-    if(index === scenes.length){
+    setTimeout(()=>{
 
-        next.style.opacity = 1;
+        // 모든 장면이 끝났으면 다음 페이지
+        if(index >= scenes.length){
 
-    }
+            fadeOut("03_appointment.html");
+
+            return;
+
+        }
+
+        // 다음 장면 자동 출력
+        showLine(scenes[index]);
+
+        index++;
+
+    }, 1500);
 
     return;
 

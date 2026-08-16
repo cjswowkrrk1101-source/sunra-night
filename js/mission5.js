@@ -55,13 +55,15 @@ let runningBgm;
 let typingBgm;
 let screamBgm;
 let happyBgm;
-
+let missionBgm;
+let missionIngBgm;
 
 // ===============================
 // 상태
 // ===============================
 
 let introFinished = false;
+let missionBgmTransitioned = false;
 
 let ruleOpen = false;
 
@@ -246,6 +248,152 @@ function positionDialog(){
 
 }
 
+function startMission5Bgm(){
+
+    if(!missionBgm){
+        return;
+    }
+
+    missionBgm.loop = true;
+
+    missionBgm.volume = 1;
+
+    missionBgm.play().catch(
+        error => {
+
+            console.log(
+                "mission5 BGM 재생 실패:",
+                error
+            );
+
+        }
+    );
+
+}
+
+function transitionToMissionIngBgm(){
+
+    if(
+        missionBgmTransitioned ||
+        !missionBgm ||
+        !missionIngBgm
+    ){
+        return;
+    }
+
+    missionBgmTransitioned = true;
+
+
+    // mission_ing 준비
+    missionIngBgm.loop = true;
+    missionIngBgm.volume = 0;
+
+
+    missionIngBgm.play().catch(
+        error => {
+
+            console.log(
+                "mission 진행 BGM 재생 실패:",
+                error
+            );
+
+        }
+    );
+
+
+    const fadeDuration = 1000;
+    const step = 50;
+
+    const volumeStep =
+        step / fadeDuration;
+
+
+    const fadeTimer =
+        setInterval(()=>{
+
+            // 기존 BGM 감소
+            missionBgm.volume =
+                Math.max(
+                    0,
+                    missionBgm.volume -
+                    volumeStep
+                );
+
+
+            // 새 BGM 증가
+            missionIngBgm.volume =
+                Math.min(
+                    1,
+                    missionIngBgm.volume +
+                    volumeStep
+                );
+
+
+            // 크로스페이드 완료
+            if(
+                missionBgm.volume <= 0 &&
+                missionIngBgm.volume >= 1
+            ){
+
+                clearInterval(
+                    fadeTimer
+                );
+
+                missionBgm.pause();
+
+                missionBgm.currentTime = 0;
+
+            }
+
+        },step);
+
+}
+
+    function fadeOutMissionIngBgm(){
+
+    if(
+        !missionIngBgm ||
+        missionIngBgm.paused
+    ){
+        return;
+    }
+
+    const fadeDuration = 1500;
+    const step = 50;
+
+    const volumeStep =
+        1 / (fadeDuration / step);
+
+    const fadeTimer =
+        setInterval(()=>{
+
+            missionIngBgm.volume =
+                Math.max(
+                    0,
+                    missionIngBgm.volume -
+                    volumeStep
+                );
+
+
+            if(
+                missionIngBgm.volume <= 0
+            ){
+
+                clearInterval(
+                    fadeTimer
+                );
+
+                missionIngBgm.pause();
+
+                missionIngBgm.currentTime = 0;
+
+                missionIngBgm.volume = 1;
+
+            }
+
+        }, step);
+
+}
 
 // ===============================
 // 대사 타이핑
@@ -257,6 +405,7 @@ function typeText(
 ){
 
     typing = true;
+    startTypingBgm()
 
     dialogText.innerHTML = "";
 
@@ -279,6 +428,7 @@ function typeText(
         if(i >= text.length){
 
             typing = false;
+            stopTypingBgm()
 
             touchText.style.opacity = "1";
 
@@ -602,17 +752,18 @@ function submitAnswer(){
 
     if(
         missionStage === 1 &&
-        answer === "100"
+        answer === "69"
     ){
 
         answerSubmitted = true;
 
         hideNumberInput();
 
+        fadeOutMissionIngBgm();
+
         hideFormula();
 
         hideMissionTitle();
-
 
         missionStage = 2;
 
@@ -621,7 +772,7 @@ function submitAnswer(){
 
             missionTitle.innerHTML =
 
-                `축하합니다.
+                `축하합니다.<br>
                 순라가
                 <span id="missionPlace">
                 ■■ ■ ■■■■■
@@ -639,7 +790,7 @@ function submitAnswer(){
 
                         startBlackEnding();
 
-                    },900);
+                    },2500);
 
                 }
             );
@@ -989,8 +1140,7 @@ function startRunningEnding(){
 
 
     typeText(
-        `...
-...`,
+        `(누군가 달려오는 소리가 들린다)`,
         ()=>{
 
             setTimeout(()=>{
@@ -1459,11 +1609,20 @@ window.addEventListener(
                 "screamBgm"
             );
 
-
         happyBgm =
             document.getElementById(
                 "happyBgm"
             );
+
+        missionBgm =
+            document.getElementById(
+                "missionBgm"
+    );
+
+        missionIngBgm =
+            document.getElementById(
+                "missionIngBgm"
+    );
 
 
         // ==========================
@@ -1894,8 +2053,8 @@ formula5.addEventListener(
                     setTimeout(()=>{
 
 typeText(
-`(올바른 규칙 조각을 찾아 
-수식을 완성하자)`,
+`규칙 조각 뒷면에 적힌 번호를
+순서대로 입력해 수식을 완성하자...`,
                             ()=>{
 
                                 showFormula();
@@ -1903,6 +2062,8 @@ typeText(
                                 setTimeout(()=>{
 
                                     showNumberInput();
+
+                                    transitionToMissionIngBgm();
 
                                 },200);
 
@@ -1939,6 +2100,8 @@ typeText(
         // 초기 터치 안내
         // ==========================
 
+        positionDialog();
+
         setTimeout(()=>{
 
             introFinished = true;
@@ -1948,8 +2111,13 @@ typeText(
 
         },500);
 
+        startMission5Bgm();
 
-        positionDialog();
+        document.addEventListener(
+        "pointerdown",
+        startMission5Bgm,
+        { once: true }
+        );
 
     }
 );

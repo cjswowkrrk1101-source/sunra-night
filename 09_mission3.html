@@ -31,6 +31,20 @@ content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable
     preload="auto">
 </audio>
 
+<audio
+    id="missionBgm"
+    src="assets/mission3_bgm.mp3"
+    preload="auto"
+    loop>
+    
+</audio>
+
+<audio
+    id="ghost2Bgm"
+    src="assets/ghost2_bgm.mp3"
+    preload="auto">
+</audio>
+
 <main id="scene">
 
 
@@ -115,7 +129,7 @@ content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable
 
 <div id="missionTitle">
 
-    귀신에게 잡히지 않고
+    귀신에게 잡히지 않고<br>
     기둥을 조사하세요.
 
 </div>
@@ -141,13 +155,12 @@ content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable
         <input
             id="numberInput"
             type="text"
-            maxlength="3"
+            maxlength="4"
             inputmode="numeric"
             pattern="[0-9]*"
             autocomplete="off"
-            placeholder="_ _ _"
+            placeholder="_ _ _ _"
         >
-
 
         <button id="inputButton">
 

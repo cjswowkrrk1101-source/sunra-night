@@ -946,3 +946,44 @@ mix-blend-mode:screen;
         contrast(1.08);
 
 }
+
+/* ===========================
+   역사적 안내문
+=========================== */
+
+#historyNotice{
+
+    position:absolute;
+
+    left:50%;
+    top:72%;
+
+    transform:translateX(-50%);
+
+    width:88%;
+
+    text-align:center;
+
+    color:rgba(220,220,220,.65);
+
+    font-size:10px;
+
+    line-height:1.6;
+
+    letter-spacing:.3px;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    z-index:50;
+
+    transition:.4s ease;
+
+}
+
+#historyNotice.show{
+
+    opacity:1;
+
+}

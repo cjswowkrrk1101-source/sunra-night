@@ -17,6 +17,9 @@ let touchText;
 let backButton;
 let ruleButton;
 
+let missionBgm;
+let eyeBgm;
+
 let rulePopup;
 let rulePage1;
 let rulePage2;
@@ -139,6 +142,24 @@ function positionDialog(){
 
 }
 
+function startMissionBgm(){
+
+    if(!missionBgm){
+        return;
+    }
+
+    missionBgm.loop = true;
+
+    missionBgm.play().catch(error => {
+
+        console.log(
+            "Mission BGM 재생 실패:",
+            error
+        );
+
+    });
+
+}
 
 // ===============================
 // 대사 타이핑
@@ -147,6 +168,8 @@ function positionDialog(){
 function typeText(text, callback = null){
 
     typing = true;
+
+    startTypingBgm();
 
     dialogText.innerHTML = "";
 
@@ -166,6 +189,8 @@ function typeText(text, callback = null){
         if(i >= text.length){
 
             typing = false;
+
+            stopTypingBgm();
 
             touchText.style.opacity = "1";
 
@@ -197,12 +222,18 @@ function typeText(text, callback = null){
 // 미션 타이틀
 // ===============================
 
-function showMissionTitle(){
+function showMissionTitle(text){
+
+    missionTitle.innerHTML = text;
+
+    missionTitle.classList.remove("show");
+
+    // 애니메이션 재실행
+    void missionTitle.offsetWidth;
 
     missionTitle.classList.add("show");
 
 }
-
 
 // ===============================
 // 미션 버튼 표시
@@ -352,9 +383,9 @@ function showNumberInput(){
 
     else if(missionStage === 2){
 
-        numberInput.maxLength = 2;
+        numberInput.maxLength = 4;
 
-        numberInput.placeholder = "_ _";
+        numberInput.placeholder = "_ _ _ _";
 
     }
 
@@ -460,55 +491,77 @@ function submitAnswer(){
 
     if(missionStage === 1){
 
-        if(answer === "269"){
+if(answer === "269"){
 
-            answerSubmitted = true;
+    answerSubmitted = true;
 
-            hideNumberInput();
+    hideNumberInput();
 
-            hideMissionButtons();
-
-
-            // 정답 나레이션
-            typeText(
-                missionScenes[0],
-                ()=>{
-
-                    // 미션 타이틀 등장
-                    showMissionTitle();
-
-                    // 2단계로 변경
-                    missionStage = 2;
+    hideMissionButtons();
 
 
-                    // 타이틀을 잠시 보여준 뒤
-                    // 다음 나레이션
-                    setTimeout(()=>{
+    // =========================
+    // 첫 번째 미션 타이틀 숨기기
+    // =========================
 
-                        typeText(
-                            missionScenes[1],
-                            ()=>{
+    missionTitle.classList.remove("show");
+    missionTitle.style.opacity = "0";
 
-                                // 두 번째 장소 표식 입력
-                                setTimeout(()=>{
 
-                                    showNumberInput();
+    // =========================
+    // 정답 나레이션
+    // =========================
 
-                                },300);
+    typeText(
+        missionScenes[0],
+        ()=>{
 
-                            }
-                        );
+            // =========================
+            // 2단계로 변경
+            // =========================
 
-                    },1200);
+            missionStage = 2;
 
-                }
+
+            // =========================
+            // 기존과 같은 타이밍에
+            // 다음 장소 안내 타이틀 등장
+            // =========================
+
+            showMissionTitle(
+                `첫 번째 순라 장소인<br>
+                '대숲바람길 입구'로 가시오.`
             );
 
 
-            return;
+            // =========================
+            // 다음 장소 안내 대사
+            // =========================
+
+            setTimeout(()=>{
+
+                typeText(
+                    missionScenes[1],
+                    ()=>{
+
+                        setTimeout(()=>{
+
+                            showNumberInput();
+
+                        },300);
+
+                    }
+                );
+
+            },1200);
 
         }
+    );
 
+
+    return;
+
+}
 
         // ==================================
         // 1단계 : 오답
@@ -548,7 +601,7 @@ function submitAnswer(){
 
     if(missionStage === 2){
 
-        if(answer === "16"){
+        if(answer === "1780"){
 
             answerSubmitted = true;
 
@@ -737,6 +790,9 @@ window.addEventListener("load",()=>{
     // DOM
     // ==========================
 
+    missionBgm =
+    document.getElementById("missionBgm");
+
     background =
         document.getElementById("background");
 
@@ -758,8 +814,7 @@ window.addEventListener("load",()=>{
 
 
     ruleButton =
-        document.getElementById("ruleButton");
-
+        document.getElementById("ruleButton");    
 
     rulePopup =
         document.getElementById("rulePopup");
@@ -1136,6 +1191,8 @@ if(!firstTouch){
 
     firstTouch = true;
 
+    startMissionBgm();
+
     dialogBox.classList.add("show");
 
     positionDialog();
@@ -1181,15 +1238,31 @@ if(
 
     missionStage = 1;
 
-    // ① ② ③ 먼저 등장
+    // =========================
+    // 미션 타이틀 등장
+    // =========================
+
+    showMissionTitle(
+        "세 장의 사진에 담긴 의미를 해석하자"
+    );
+
+
+    // =========================
+    // ① ② ③ 사진 버튼 등장
+    // =========================
+
     enableMissionButtons();
 
-    // 버튼이 등장한 뒤 나레이션
+
+    // =========================
+    // 미션 안내 대사
+    // =========================
+
     setTimeout(()=>{
 
         typeText(
-`세 개의 사진은
-무엇을 의미하는 것일까...?`,
+            `(버튼을 눌러 세 장의 사진을 
+            확인할 수 있습니다)`,
             ()=>{
 
                 setTimeout(()=>{
@@ -1228,7 +1301,6 @@ if(
     positionDialog();
 
 });
-
 
 // ===============================
 // 페이지 이동 페이드

@@ -148,6 +148,139 @@ function preloadPage(pageName){
 }
 
 // ===============================
+// 공통 오디오 설정
+// ===============================
+
+const COMMON_AUDIO = {
+
+    typing:
+        "assets/typing_bgm2.mp3",
+
+    incorrect:
+        "assets/incorrect_bgm.mp3"
+
+};
+
+
+// ===============================
+// 공통 오디오 객체
+// ===============================
+
+const typingBgm2 =
+    new Audio(
+        COMMON_AUDIO.typing
+    );
+
+const incorrectBgm =
+    new Audio(
+        COMMON_AUDIO.incorrect
+    );
+
+
+// ===============================
+// 공통 오디오 설정
+// ===============================
+
+typingBgm2.loop = true;
+typingBgm2.volume = 0.25;
+typingBgm2.PlaybackRate = 0.85;
+
+incorrectBgm.volume = 0.8;
+
+
+// ===============================
+// 대사 타이핑 BGM 시작
+// ===============================
+
+function startTypingBgm(){
+
+    if(!typingBgm2){
+        return;
+    }
+
+    typingBgm2.currentTime = 0;
+
+    typingBgm2.play().catch(
+        error => {
+
+            console.log(
+                "타이핑 BGM 재생 실패:",
+                error
+            );
+
+        }
+    );
+
+}
+
+
+// ===============================
+// 대사 타이핑 BGM 정지
+// ===============================
+
+function stopTypingBgm(){
+
+    if(!typingBgm2){
+        return;
+    }
+
+    typingBgm2.pause();
+
+    typingBgm2.currentTime = 0;
+
+}
+
+
+// ===============================
+// 오답 사운드
+// ===============================
+
+function playIncorrectBgm(){
+
+    if(!incorrectBgm){
+        return;
+    }
+
+    // 기존 재생 중인 오답 BGM 초기화
+    incorrectBgm.pause();
+
+    incorrectBgm.currentTime = 0;
+
+    // 기본 음량
+    incorrectBgm.volume = 0.8;
+
+
+    // 오답 BGM 재생
+    incorrectBgm.play().catch(
+        error => {
+
+            console.log(
+                "오답 BGM 재생 실패:",
+                error
+            );
+
+        }
+    );
+
+
+    // =========================
+    // 1.5초 후 정지
+    // =========================
+
+    setTimeout(()=>{
+
+        incorrectBgm.pause();
+
+        incorrectBgm.currentTime = 0;
+
+        // 다음 오답을 위해 음량 복구
+        incorrectBgm.volume = 0.8;
+
+    },1500);
+
+}
+
+// ===============================
 // 페이지 순서
 // ===============================
 

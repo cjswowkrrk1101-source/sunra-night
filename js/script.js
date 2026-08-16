@@ -13,6 +13,7 @@ const title = document.getElementById("title");
 const touchText = document.getElementById("touchText");
 const startButton = document.getElementById("startButton");
 const bgm = document.getElementById("bgm");
+const historyNotice = document.getElementById("historyNotice");
 
 // ---------- 설정 ----------
 
@@ -304,6 +305,8 @@ nextTarget = (target === ghost) ? child : ghost;
     setTimeout(()=>{
 
         startButton.classList.add("show");
+
+        historyNotice.classList.add("show");
 
         setTimeout(()=>{
 

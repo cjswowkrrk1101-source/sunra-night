@@ -20,6 +20,12 @@
 <!-- 검은 페이드 -->
 <div id="fade"></div>
 
+<audio
+    id="missionBgm"
+    src="assets/mission25_bgm.mp3"
+    preload="auto"
+    loop>
+</audio>
 
 <main id="scene">
 
@@ -72,7 +78,7 @@
 
     <div id="missionTitle">
 
-        올바른 순라 장소로 이동하세요.
+        다음 순라 장소에 대한<br>단서를 찾으세요.
 
     </div>
 
@@ -103,11 +109,11 @@
             <input
                 id="numberInput"
                 type="text"
-                maxlength="2"
+                maxlength="4"
                 inputmode="numeric"
                 pattern="[0-9]*"
                 autocomplete="off"
-                placeholder="_ _"
+                placeholder="_ _ _ _"
             >
 
             <button id="inputButton">

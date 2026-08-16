@@ -48,6 +48,8 @@ function typeText(text){
 
     typing = true;
 
+    startTypingBgm();
+
     // 기존 글자 삭제
     dialogText.innerHTML = "";
 
@@ -64,6 +66,7 @@ function typeText(text){
         if(i > text.length - 1){
 
     typing = false;
+    stopTypingBgm();
 
     document.getElementById("touchText").style.opacity = "1";
 

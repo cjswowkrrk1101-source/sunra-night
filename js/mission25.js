@@ -15,6 +15,8 @@ let touchText;
 let backButton;
 let ruleButton;
 
+let missionBgm;
+
 let rulePopup;
 let rulePage1;
 let rulePage2;
@@ -69,7 +71,10 @@ const scenes = [
 다음은 어디로 가야하는 거지...?`,
 
 `규칙서에는 반드시 순라장소에
-순서대로 방문하라고 적혀있는데...`
+순서대로 방문하라고 적혀있는데...`,
+
+`주변을 잘 둘러보면 
+단서가 있을지도 모른다...`
 
 ];
 
@@ -80,9 +85,8 @@ const scenes = [
 
 const firstMissionScene =
 
-    `주변을 잘 둘러보면
-    단서가 있을지도 모른다...`;
-
+    `바닥에 적힌 글자가
+    다음 장소에 대한 단서일까...?`;
 
 // ===============================
 // 37 특수 글리치 대사
@@ -146,6 +150,24 @@ function positionDialog(){
 
 }
 
+function startMissionBgm(){
+
+    if(!missionBgm){
+        return;
+    }
+
+    missionBgm.loop = true;
+
+    missionBgm.play().catch(error => {
+
+        console.log(
+            "Mission BGM 재생 실패:",
+            error
+        );
+
+    });
+
+}
 
 // ===============================
 // 대사 타이핑
@@ -162,7 +184,8 @@ function typeText(text, callback = null){
     }
 
     typing = true;
-
+    startTypingBgm()
+    
     dialogText.innerHTML = "";
 
     touchText.style.opacity = "0";
@@ -181,6 +204,7 @@ function typeText(text, callback = null){
         if(i >= text.length){
 
             typing = false;
+            stopTypingBgm()
 
             typingTimer = null;
 
@@ -220,7 +244,7 @@ function showMissionTitle(text = null){
     // 새 문구가 전달된 경우에만 제목 변경
     if(text !== null){
 
-        missionTitle.textContent = text;
+        missionTitle.innerHTML = text;
 
     }
 
@@ -240,10 +264,29 @@ function showNumberInput(){
 
     inputMode = true;
 
+    // =========================
+    // 미션 단계에 따라 입력칸 변경
+    // =========================
+
+    if(missionStage === 1){
+
+        // 첫 번째 입력 : 2자리
+        numberInput.maxLength = 2;
+        numberInput.placeholder = "_ _";
+
+    }
+
+    else if(missionStage === 2){
+
+        // 두 번째 입력 : 4자리
+        numberInput.maxLength = 4;
+        numberInput.placeholder = "_ _ _ _";
+
+    }
+
     numberInputBox.classList.add("show");
 
 }
-
 
 // ===============================
 // 입력창 숨김
@@ -401,14 +444,14 @@ function submitAnswer(){
 
 
         // -----------------------------
-        // 54 정답
+        // 44 정답
         // -----------------------------
 
-if(answer === "54"){
+if(answer === "44"){
 
     hideNumberInput();
 
-    // 54 정답 상태
+    // 44 정답 상태
     postCorrectProgress = 1;
     correctSceneProgress = 1;
 
@@ -419,7 +462,7 @@ if(answer === "54"){
     setTimeout(()=>{
 
         showMissionTitle(
-            `세 번째 순라 장소인
+            `세 번째 순라 장소인<br>
             '영랑효공원 정자'로 가시오.`
         );
 
@@ -517,10 +560,10 @@ if(answer === "54"){
 
 
         // -----------------------------
-        // 25 정답
+        // 1799 정답
         // -----------------------------
 
-        if(answer === "25"){
+        if(answer === "1799"){
 
             hideNumberInput();
 
@@ -623,6 +666,11 @@ window.addEventListener("load",()=>{
         document.getElementById(
             "ruleButton"
         );
+
+    missionBgm =
+        document.getElementById(
+            "missionBgm"
+    );    
 
 
     rulePopup =
@@ -999,9 +1047,9 @@ if(
 
             setTimeout(()=>{
 
-                showNumberInput();
-
                 missionStage = 2;
+
+                showNumberInput();
 
             },300);
 
@@ -1026,6 +1074,14 @@ if(
         positionDialog();
 
     },500);
+
+    startMissionBgm();
+
+document.addEventListener(
+    "pointerdown",
+    startMissionBgm,
+    { once: true }
+);
 
 
 });

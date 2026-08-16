@@ -29,6 +29,16 @@ let ruleOpen = false;
 let missionTitleShown = false;
 let missionTitleReady = false;
 
+// ===============================
+// bgm
+// ===============================
+
+const bgm = 
+    document.getElementById("bgm");
+
+const typingBgm =
+    document.getElementById("typingBgm");
+
 
 // ===============================
 // 대사
@@ -91,6 +101,8 @@ function typeText(text){
 
     typing = true;
 
+    startTypingBgm();
+
     dialogText.innerHTML = "";
 
     touchText.style.opacity = "0";
@@ -105,6 +117,8 @@ function typeText(text){
         if(i >= text.length){
 
             typing = false;
+
+            stopTypingBgm();
 
             touchText.style.opacity = "1";
 
@@ -234,7 +248,7 @@ function submitAnswer(){
     // 정답
     // =========================
 
-    if(answer === "17"){
+    if(answer === "1797"){
 
     answerSubmitted = true;
 
@@ -266,7 +280,7 @@ function submitAnswer(){
     numberInput.value = "";
 
     wrongAnswerCount++;
-
+    
     showGlitchEffect();
 
     strongVibration();
@@ -276,38 +290,6 @@ function submitAnswer(){
     waitForTypingEnd(()=>{
 
         showNumberInput();
-
-    });
-
-}
-
-function introType(text, speed = 90){
-
-    return new Promise(resolve=>{
-
-        introText.innerHTML="";
-
-        let i=0;
-
-        function typing(){
-
-            introText.innerHTML=text.substring(0,i+1);
-
-            if(i>=text.length){
-
-                resolve();
-
-                return;
-
-            }
-
-            i++;
-
-            setTimeout(typing,speed);
-
-        }
-
-        typing();
 
     });
 
@@ -480,21 +462,43 @@ document.addEventListener("click",()=>{
 
     if(typing) return;
 
-    if(!firstTouch){
+if(!firstTouch){
 
-        firstTouch = true;
+    firstTouch = true;
 
-        dialogBox.classList.add("show");
 
-        positionDialog();
+    // =========================
+    // Mission 0 BGM 시작
+    // =========================
 
-        typeText(scenes[currentScene]);
+    if(bgm){
 
-        currentScene++;
+        bgm.loop = true;
+        bgm.volume = 1;
 
-        return;
+        bgm.play().catch(error => {
+
+            console.log(
+                "Mission0 BGM 재생 실패:",
+                error
+            );
+
+        });
 
     }
+
+
+    dialogBox.classList.add("show");
+
+    positionDialog();
+
+    typeText(scenes[currentScene]);
+
+    currentScene++;
+
+    return;
+
+}
 
     if(currentScene < scenes.length){
 
@@ -508,71 +512,164 @@ document.addEventListener("click",()=>{
 
 });
     
+// ===============================
+// Mission 0 Intro
+// ===============================
 
 (async()=>{
 
-    await new Promise(r=>setTimeout(r,800));
+    const introLines = [
+
+        "또다...",
+
+        "이번에도...",
+
+        "순라자가 사라졌다..."
+
+    ];
+
 
     // =========================
-    // 1. 또다...
+    // 인트로 시작 전 잠시 대기
     // =========================
+
+    await new Promise(
+        r => setTimeout(r,800)
+    );
+
+
+    // =========================
+    // 검은 화면
+    // =========================
+
+    introBlack.style.opacity = "1";
 
     introText.style.opacity = "1";
-
-    await introType("또다...");
-
-    await new Promise(r=>setTimeout(r,900));
-
-    // 사라짐
-    introText.style.opacity = "0";
-
-    await new Promise(r=>setTimeout(r,400));
 
     introText.innerHTML = "";
 
 
     // =========================
-    // 2. 이번에도...
+    // 타이핑 BGM 시작
     // =========================
 
-    introText.style.opacity = "1";
+    if(typingBgm){
 
-    await new Promise(r=>setTimeout(r,200));
+        typingBgm.loop = true;
 
-    await introType("이번에도...");
+        typingBgm.currentTime = 0;
 
-    await new Promise(r=>setTimeout(r,900));
+        typingBgm.play().catch(error => {
 
-    // 사라짐
-    introText.style.opacity = "0";
+            console.log(
+                "타이핑 BGM 재생 실패:",
+                error
+            );
 
-    await new Promise(r=>setTimeout(r,400));
+        });
 
-    introText.innerHTML = "";
-
-
-    // =========================
-    // 3. 순라자가 사라졌다...
-    // =========================
-
-    introText.style.opacity = "1";
-
-    await new Promise(r=>setTimeout(r,200));
-
-    await introType("순라자가 사라졌다...");
-
-    await new Promise(r=>setTimeout(r,1200));
+    }
 
 
     // =========================
-    // 검은 화면 종료
+    // 세 줄 순서대로 타이핑
     // =========================
 
-    introBlack.style.opacity="0";
+    for(
+        let lineIndex = 0;
+        lineIndex < introLines.length;
+        lineIndex++
+    ){
+
+        const line =
+            document.createElement("div");
+
+
+        line.className =
+            "introLine";
+
+
+        introText.appendChild(line);
+
+
+        const text =
+            introLines[lineIndex];
+
+
+        for(
+            let i = 0;
+            i < text.length;
+            i++
+        ){
+
+            line.textContent +=
+                text.charAt(i);
+
+
+            await new Promise(
+                r => setTimeout(r,90)
+            );
+
+        }
+
+
+        // 다음 줄까지 잠시 대기
+
+        if(
+            lineIndex <
+            introLines.length - 1
+        ){
+
+            await new Promise(
+                r => setTimeout(r,500)
+            );
+
+        }
+
+    }
+
+
+    // =========================
+    // 마지막 문장을 잠시 보여줌
+    // =========================
+
+    await new Promise(
+        r => setTimeout(r,1000)
+    );
+
+
+    // =========================
+    // 타이핑 BGM 종료
+    // =========================
+
+    if(typingBgm){
+
+        typingBgm.pause();
+
+        typingBgm.currentTime = 0;
+
+    }
+
+
+    // =========================
+    // 검은 화면 페이드 아웃
+    // =========================
+
+    introBlack.style.transition =
+        "opacity 1.5s ease";
+
+    introBlack.style.opacity = "0";
+
+
+    // =========================
+    // 본편 시작
+    // =========================
 
     setTimeout(()=>{
 
-        introBlack.style.display="none";
+        introBlack.style.display =
+            "none";
+
 
         introFinished = true;
 

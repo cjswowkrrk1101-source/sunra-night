@@ -132,7 +132,7 @@ html,body{
 
     color:white;
 
-    font-size:15px;
+    font-size:17px;
 
     line-height:1.8;
 
@@ -880,7 +880,7 @@ body.flash{
 
     color:rgba(190,150,95,.9);
 
-    font-size:13px;
+    font-size:15px;
 
     line-height:1.8;
 
@@ -1056,6 +1056,9 @@ body.flash{
     max-width:320px;
 
     text-align:center;
+
+    margin-bottom: 12px;
+
 
     color:#8d7b78;
 

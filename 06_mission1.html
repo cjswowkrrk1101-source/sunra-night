@@ -12,6 +12,12 @@
 <!-- 검은 페이드 -->
 <div id="fade"></div>
 
+<audio
+    id="missionBgm"
+    src="assets/mission1_bgm.mp3"
+    preload="auto"
+    loop>
+</audio>
 
 <main id="scene">
 
@@ -52,15 +58,6 @@
 
     <!-- 미션 타이틀 -->
     <div id="missionTitle">
-
-        두 번째 순라 장소인
-
-        <span id="missionPlace">
-        '대숲바람길 담벼락'
-        </span>
-
-        으로 가시오.
-
     </div>
 
 
@@ -143,11 +140,11 @@
         <input
             id="numberInput"
             type="text"
-            maxlength="3"
+            maxlength="4"
             inputmode="numeric"
             pattern="[0-9]*"
             autocomplete="off"
-            placeholder="_ _ _"
+            placeholder="_ _ _ _"
         >
 
         <button id="inputButton">

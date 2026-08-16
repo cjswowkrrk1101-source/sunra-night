@@ -15,6 +15,11 @@ let touchText;
 let backButton;
 let ruleButton;
 
+let missionBgm;
+let missionIngBgm;
+
+let missionBgmTransitioned = false;
+
 let rulePopup;
 let rulePage1;
 let rulePage2;
@@ -128,6 +133,31 @@ const nextPlaceScenes = [
 
 ];
 
+// ===============================
+// 미션2 기본 BGM
+// ===============================
+
+function startMission2Bgm(){
+
+    if(!missionBgm){
+        return;
+    }
+
+    missionBgm.loop = true;
+    missionBgm.volume = 1;
+
+    missionBgm.play().catch(
+        error => {
+
+            console.log(
+                "Mission2 BGM 재생 실패:",
+                error
+            );
+
+        }
+    );
+
+}
 
 // ===============================
 // 대화창 위치
@@ -162,6 +192,24 @@ function positionDialog(){
 
 }
 
+function startMissionBgm(){
+
+    if(!missionBgm){
+        return;
+    }
+
+    missionBgm.loop = true;
+
+    missionBgm.play().catch(error => {
+
+        console.log(
+            "Mission BGM 재생 실패:",
+            error
+        );
+
+    });
+
+}
 
 // ===============================
 // 대사 타이핑
@@ -176,6 +224,8 @@ function typeText(text, callback = null){
     }
 
     typing = true;
+
+    startTypingBgm();
 
     dialogText.innerHTML = "";
 
@@ -193,6 +243,7 @@ function typeText(text, callback = null){
         if(i >= text.length){
 
             typing = false;
+                stopTypingBgm();
             typingTimer = null;
 
             touchText.style.opacity = "1";
@@ -220,8 +271,8 @@ function typeText(text, callback = null){
 
 function showMissionTitle(text){
 
-    missionTitle.textContent = text;
-
+    missionTitle.innerHTML = text;
+    
     missionTitle.classList.remove("show");
 
     void missionTitle.offsetWidth;
@@ -260,7 +311,30 @@ function showEyeGlitch(){
     void eyeGlitch.offsetWidth;
 
     eyeGlitch.classList.add("show");
-    
+
+
+    // =========================
+    // 눈 BGM
+    // =========================
+
+    if(eyeBgm){
+
+        eyeBgm.currentTime = 0;
+
+        eyeBgm.play().catch(
+            error => {
+
+                console.log(
+                    "Eye BGM 재생 실패:",
+                    error
+                );
+
+            }
+        );
+
+    }
+
+
     strongVibration();
 
     setTimeout(()=>{
@@ -270,7 +344,6 @@ function showEyeGlitch(){
     },850);
 
 }
-
 
 // ===============================
 // 숫자 입력창 표시
@@ -297,10 +370,10 @@ function showNumberInput(){
 
     else if(missionStage === 2){
 
-        numberInput.maxLength = 2;
+        numberInput.maxLength = 4;
 
         numberInput.placeholder =
-            "_ _";
+            "_ _ _ _";
 
     }
 
@@ -418,7 +491,7 @@ function submitAnswer(){
 
     if(missionStage === 1){
 
-        if(answer === "1021"){
+        if(answer === "1777"){
 
     hideNumberInput();
 
@@ -470,12 +543,12 @@ typeText(
 
 
     // =========================
-    // 2단계 : 표식 번호 21
+    // 2단계 : 표식 번호 1798
     // =========================
 
     if(missionStage === 2){
 
-        if(answer === "21"){
+        if(answer === "1798"){
 
             hideNumberInput();
 
@@ -561,6 +634,14 @@ window.addEventListener("load",()=>{
     ruleButton =
         document.getElementById("ruleButton");
 
+    missionBgm =
+        document.getElementById("missionBgm");
+
+    missionBgm =
+    document.getElementById("missionBgm");
+
+missionIngBgm =
+    document.getElementById("missionIngBgm");
 
     rulePopup =
         document.getElementById("rulePopup");
@@ -598,6 +679,10 @@ window.addEventListener("load",()=>{
     eyeGlitch =
         document.getElementById("eyeGlitch");
 
+    eyeBgm =
+    document.getElementById("eyeBgm");    
+
+    eyeBgm.volume = 1.0;
 
     numberInputBox =
         document.getElementById("numberInputBox");
@@ -797,7 +882,7 @@ window.addEventListener("load",()=>{
         dollMissionStarting = true;
 
         showMissionTitle(
-            "검은 상자에 손을 넣어 인형을 찾아 주세요."
+            "검은 상자에 손을 넣어<br>인형을 찾아 주세요."
         );
 
 
@@ -865,7 +950,7 @@ document.addEventListener("click",()=>{
 
 
     // =========================
-    // 1021 정답 이후 진행
+    // 1777 정답 이후 진행
     // =========================
 
     if(
@@ -896,7 +981,7 @@ document.addEventListener("click",()=>{
             missionStage = 2;
 
             showMissionTitle(
-                `세 번째 순라 장소인
+                `세 번째 순라 장소인<br>
                 '영랑효공원 ■■'로 가시오.`
             );
 
@@ -1056,6 +1141,14 @@ document.addEventListener("click",()=>{
         positionDialog();
 
     },500);
+
+    startMissionBgm();
+
+    document.addEventListener(
+    "pointerdown",
+    startMissionBgm,
+    { once: true }
+);
 
 });
 

@@ -34,7 +34,8 @@ let fade;
 let bellScare;
 
 let bellBgm;
-
+let missionBgm;
+let ghost2Bgm;
 
 // ===============================
 // 상태
@@ -61,8 +62,8 @@ let wrongAnswerCount = 0;
 // missionStage
 //
 // 0 = 처음 정자 대사
-// 1 = 453 입력
-// 2 = 453 정답 이후 대사
+// 1 = 324 입력
+// 2 = 324 정답 이후 대사
 // 3 = 24 입력
 // 4 = 미션 완료
 // ==================================================
@@ -104,7 +105,7 @@ const firstMissionScene =
 
 
 // ===============================
-// 453 정답 이후 대사
+// 324 정답 이후 대사
 // ===============================
 
 const correctScenes = [
@@ -168,6 +169,24 @@ function positionDialog(){
 
 }
 
+function startMissionBgm(){
+
+    if(!missionBgm){
+        return;
+    }
+
+    missionBgm.loop = true;
+
+    missionBgm.play().catch(error => {
+
+        console.log(
+            "Mission BGM 재생 실패:",
+            error
+        );
+
+    });
+
+}
 
 // ===============================
 // 대사 타이핑
@@ -193,6 +212,8 @@ function typeText(
 
 
     typing = true;
+
+    startTypingBgm();
 
 
     dialogText.innerHTML = "";
@@ -257,6 +278,8 @@ function type(){
     if(i >= text.length){
 
             typing = false;
+
+                stopTypingBgm();
 
             typingTimer = null;
 
@@ -355,7 +378,7 @@ function changeMissionTitle(){
 
         `네 번째 순라 장소인
         <span id="missionPlace">
-        '영랑효공원 우물'
+        <br>'영랑효공원 우물'
         </span>
         로 가시오.`;
 
@@ -473,10 +496,10 @@ function showNumberInput(){
 
     else if(missionStage === 3){
 
-        numberInput.maxLength = 2;
+        numberInput.maxLength = 4;
 
         numberInput.placeholder =
-            "_ _";
+            "_ _ _ _";
 
     }
 
@@ -589,6 +612,27 @@ function showGhostGlitch(){
 
     ghost.classList.add("show");
 
+        // ===============================
+    // 귀신2 BGM
+    // ===============================
+
+    if(ghost2Bgm){
+
+        ghost2Bgm.currentTime = 0;
+
+        ghost2Bgm.play().catch(
+            error => {
+
+                console.log(
+                    "Ghost2 BGM 재생 실패:",
+                    error
+                );
+
+            }
+        );
+
+    }
+
 
     // ===============================
     // 화면 글리치
@@ -677,17 +721,17 @@ function submitAnswer(){
 
 
     // ==================================================
-    // 1단계 : 453
+    // 1단계 : 324
     // ==================================================
 
     if(missionStage === 1){
 
 
         // =========================
-        // 453 정답
+        // 324 정답
         // =========================
 
-        if(answer === "453"){
+        if(answer === "324"){
 
             hideNumberInput();
 
@@ -725,7 +769,7 @@ function submitAnswer(){
 
 
         // =========================
-        // 453 오답
+        // 324 오답
         // =========================
 
         wrongAnswerCount++;
@@ -776,7 +820,7 @@ function submitAnswer(){
 
 
     // ==================================================
-    // 2단계 : 453 정답 이후
+    // 2단계 : 324 정답 이후
     //
     // 여기서는 입력을 받지 않는다.
     //
@@ -791,17 +835,17 @@ function submitAnswer(){
 
 
     // ==================================================
-    // 3단계 : 표식 번호 24
+    // 3단계 : 표식 번호 1737
     // ==================================================
 
     if(missionStage === 3){
 
 
         // =========================
-        // 24 정답
+        // 1737 정답
         // =========================
 
-        if(answer === "24"){
+        if(answer === "1737"){
 
             hideNumberInput();
 
@@ -852,7 +896,7 @@ function submitAnswer(){
         typeText(
 
             `아무래도 무언가
-잘못된 것 같다...`,
+            잘못된 것 같다...`,
 
             ()=>{
 
@@ -1431,6 +1475,16 @@ window.addEventListener(
         "bellBgm"
     );
 
+    missionBgm =
+    document.getElementById(
+        "missionBgm"
+    );
+
+    ghost2Bgm =
+    document.getElementById(
+        "ghost2Bgm"
+    );
+
 
         // =========================
         // 초기 상태
@@ -1536,6 +1590,14 @@ window.addEventListener(
             positionDialog();
 
         },100);
+
+        startMissionBgm();
+
+document.addEventListener(
+    "pointerdown",
+    startMissionBgm,
+    { once: true }
+);
 
     }
 );

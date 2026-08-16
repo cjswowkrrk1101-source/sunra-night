@@ -34,7 +34,9 @@ let closeRecord;
 let numberInputBox;
 let numberInput;
 let inputButton;
-
+let missionBgm;
+let woodcrashBgm;
+let jumpScare;
 
 // ===============================
 // 상태
@@ -54,8 +56,8 @@ let missionSceneIndex = 0;
 // ===============================
 
 // 0 = 기본 대사
-// 1 = 호패 번호 2947
-// 2 = 군자정 표식 26
+// 1 = 호패 번호 1783
+// 2 = 군자정 표식 1800
 // 3 = 완료
 
 let missionStage = 0;
@@ -89,7 +91,7 @@ const scenes = [
 ];
 
 // ===============================
-// 2947 정답 이후 대사
+// 1783 정답 이후 대사
 // ===============================
 
 const missionScenes = [
@@ -150,6 +152,25 @@ function positionDialog(){
 
 }
 
+function startMissionBgm(){
+
+    if(!missionBgm){
+        return;
+    }
+
+    missionBgm.loop = true;
+
+    missionBgm.play().catch(error => {
+
+        console.log(
+            "Mission BGM 재생 실패:",
+            error
+        );
+
+    });
+
+}
+
 
 // ===============================
 // 대사 타이핑
@@ -161,6 +182,7 @@ function typeText(
 ){
 
     typing = true;
+    startTypingBgm()
 
 
     dialogText.innerHTML = "";
@@ -186,6 +208,19 @@ function typeText(
         if(i >= text.length){
 
     typing = false;
+    stopTypingBgm()
+
+    if(
+    text === scenes[0]
+){
+    
+    setTimeout(()=>{
+
+        playCardJumpScare();
+
+    },200);
+
+}
 
     touchText.style.opacity = "1";
 
@@ -287,10 +322,10 @@ function showNumberInput(){
         missionStage === 2
     ){
 
-        numberInput.maxLength = 2;
+        numberInput.maxLength = 4;
 
         numberInput.placeholder =
-            "_ _";
+            "_ _ _ _";
 
     }
 
@@ -381,6 +416,60 @@ function strongVibration(){
 
 }
 
+// ===============================
+// 카드 점프 스케어
+// ===============================
+
+function playCardJumpScare(){
+
+    if(!jumpScare){
+
+        return;
+
+    }
+
+
+    // 기존 애니메이션 초기화
+
+    jumpScare.classList.remove(
+        "show"
+    );
+
+
+    void jumpScare.offsetWidth;
+
+
+    // 이미지 표시
+
+    jumpScare.classList.add(
+        "show"
+    );
+
+
+    // 진동
+
+    strongVibration();
+
+
+    // woodcrash 재생
+
+    if(woodcrashBgm){
+
+        woodcrashBgm.currentTime = 0;
+
+        woodcrashBgm.play().catch(error => {
+
+            console.log(
+                "woodcrash 재생 실패:",
+                error
+            );
+
+        });
+
+    }
+
+}
+
 
 // ===============================
 // 입력 처리
@@ -406,7 +495,7 @@ function submitAnswer(){
 
 
     // ==================================
-    // 1단계 : 호패 번호 2947
+    // 1단계 : 호패 번호 1783
     // ==================================
 
     if(
@@ -415,7 +504,7 @@ function submitAnswer(){
 
         // 정답
 if(
-    answer === "2947"
+    answer === "1783"
 ){
 
     answerSubmitted = true;
@@ -466,7 +555,7 @@ if(
             `마지막 순라 장소인
 
             <span id="missionPlace">
-            '군자정'
+            <br>'군자정'
             </span>
 
             으로 가시오.`;
@@ -529,7 +618,7 @@ if(
 
 
     // ==================================
-    // 2단계 : 표식 번호 26
+    // 2단계 : 표식 번호 1800
     // ==================================
 
     if(
@@ -538,7 +627,7 @@ if(
 
         // 정답
         if(
-            answer === "26"
+            answer === "1800"
         ){
 
             answerSubmitted = true;
@@ -735,6 +824,20 @@ window.addEventListener(
                 "inputButton"
             );
 
+            missionBgm =
+            document.getElementById(
+                "missionBgm"
+            );
+
+            woodcrashBgm =
+    document.getElementById(
+        "woodcrashBgm"
+    );
+
+        jumpScare =
+        document.getElementById(
+        "jumpScare"
+    );
 
         // =========================
         // 초기 상태
@@ -1110,7 +1213,7 @@ window.addEventListener(
                 }
 
 // =========================
-// 2947 정답 이후
+// 1783 정답 이후
 // 화면 터치로 다음 대사 진행
 // =========================
 
@@ -1173,7 +1276,8 @@ missionStage === 0
     setTimeout(()=>{
 
     typeText(
-    `호패에 적힌 숫자를 확인하자...`,
+    `규칙을 어긴 순라자들은
+    돌아오지 못했다고 한다...`,
                             ()=>{
 
                                 setTimeout(()=>{
@@ -1207,6 +1311,13 @@ missionStage === 0
 
         },500);
 
+        startMissionBgm();
+
+        document.addEventListener(
+        "pointerdown",
+        startMissionBgm,
+        { once: true }
+);
 
         // =========================
         // 위치

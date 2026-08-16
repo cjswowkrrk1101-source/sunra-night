@@ -46,6 +46,7 @@ function positionDialog(){
 function typeText(text){
 
     typing = true;
+    startTypingBgm();
 
     const dialogText =
         document.getElementById("dialogText");
@@ -66,6 +67,7 @@ function typeText(text){
         if(i > text.length - 1){
 
     typing = false;
+    stopTypingBgm();
 
     // 질문이면 선택창 표시
     if(
@@ -316,6 +318,25 @@ noBtn.addEventListener("click",()=>{
 
     // 아니오 버튼 비활성 느낌
     noBtn.style.opacity = ".35";
+
+    // =========================
+    // 아니오 선택 시 진동
+    // =========================
+
+    if(navigator.vibrate){
+
+        navigator.vibrate([
+        150,
+        50,
+        150,
+        50,
+        300,
+        70,
+        500
+        ]);
+
+    }
+
 
     // 화면 글리치
     document.body.classList.add("glitch");
